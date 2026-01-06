@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MotivHub</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black bg-opacity-80 text-white">
+  <main class="main-container">
+
+    <header class="flex justify-between items-center px-5 py-1.5 h-[6vh] bg-black border-2 border-gray-500">
+      <div class="flex items-center bg-white/30 backdrop-blur px-2 h-[30px] rounded border-none">
+        <img onclick="ray()" class="w-[50px] cursor-pointer" src="./magnifying-glass-solid-full.svg" alt="" height="20">
+        <input class="search px-1 h-[30px] w-[20vw] rounded outline-none border-none bg-transparent text-black placeholder:text-gray-400 hidden" type="search" placeholder="search..">
+      </div>
+      <img src="images-removebg-preview.png" alt="Login" class="login-trigger w-[60px] h-[60px] rounded-full cursor-pointer transition-transform duration-200 hover:scale-110">
+      <!-- Hidden Dropdown Login -->
+      <div class="login-dropdown absolute right-5 top-[7.5%] z-[999] hidden bg-gray-400/30 backdrop-blur p-4 rounded-lg w-[250px] shadow-lg" id="loginDropdown">
+        <ul class="list-none p-0 m-0">
+          <li class="mb-3"><input type="text" placeholder="Username" class="w-[90%] p-2 rounded-lg outline-none border-none"></li>
+          <li class="mb-3"><input type="password" placeholder="Password" class="w-[90%] p-2 rounded-lg outline-none border-none"></li>
+          <li><button class="login-btn w-full p-2 bg-orange-500 rounded-lg text-white font-mono text-base hover:bg-blue-700 transition-colors">Login</button></li>
+        </ul>
+      </div>
+    </header>
+
+    <nav class="main-nav flex justify-around items-center px-5 h-[5vh] bg-black">
+      <div class="logo font-extrabold text-[20px] flex items-center gap-1">
+        <span>Motiv</span>
+        <span class="text-red-600">Hub</span>
+      </div>
+      <div class="menu-toggle hidden cursor-pointer absolute right-0" onclick="greet()">
+        <img src="diamond-trophy.svg" alt="" width="40">
+      </div>
+      <ul class="flex gap-8">
+        <li><a class="main-links text-gray-400 text-[25px] font-sans capitalize hover:text-white transition" href="">Home</a></li>
+        <li><a class="main-links text-gray-400 text-[25px] font-sans capitalize hover:text-white transition" href="">Videos</a></li>
+        <li><a class="main-links text-gray-400 text-[25px] font-sans capitalize hover:text-white transition" href="">Categories</a></li>
+        <li><a class="main-links text-gray-400 text-[25px] font-sans capitalize hover:text-white transition" href="">Live Sex</a></li>
+        <li><a class="main-links text-gray-400 text-[25px] font-sans capitalize hover:text-white transition" href="#">Premium Hd</a></li>
+      </ul>
+    </nav>
+
+    <section class="main-sec p-5">
+      <h2 class="text-2xl font-bold">Motivational videos</h2>
+      <div class="links flex gap-5 relative mt-4">
+        <a class="li-links no-underline text-white pt-4 text-lg font-bold uppercase hover:border-b-2 hover:border-orange-500 transition" href="#">ALL</a>
+        <a class="li-links no-underline text-white pt-4 text-lg font-bold uppercase hover:border-b-2 hover:border-orange-500 transition" href="#">Motivation</a>
+        <a class="li-links no-underline text-white pt-4 text-lg font-bold uppercase hover:border-b-2 hover:border-orange-500 transition" href="#">Study tips</a>
+      </div>
+    </section>
+
+    <section class="videos px-6 pt-8">
+      <div class="grid-cols grid gap-8 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+        <!-- Repeat this block for each video -->
+        <div class="thumbnail flex flex-col bg-transparent w-full aspect-video">
+          <a href="../Games /Call Of Duty/index.html" class="block">
+            <img class="img w-full object-cover rounded-lg" src="thumbnails/frank-woods-call-of-5120x2880-19693.jpg" alt="">
+            <div class="dets flex flex-col gap-1 w-[70%] relative left-2 mt-2">
+              <h3 class="font-bold text-lg">The Motivation You Need!</h3>
+              <span class="text-sm">1M Views</span>
+              <div class="flex items-center gap-2 mt-1">
+                <img src="images-removebg-preview.png" alt="" class="w-[30px] h-[40px]">
+                <span id="detspan" class="text-orange-500 relative -top-2">Luke Belmar</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="thumbnail flex flex-col bg-transparent w-full aspect-video">
+          <a href="../Games /Call Of Duty/index.html" class="block">
+            <img class="img w-full object-cover rounded-lg" src="thumbnails/frank-woods-call-of-5120x2880-19693.jpg" alt="">
+            <div class="dets flex flex-col gap-1 w-[70%] relative left-2 mt-2">
+              <h3 class="font-bold text-lg">The Motivation You Need!</h3>
+              <span class="text-sm">1M Views</span>
+              <div class="flex items-center gap-2 mt-1">
+                <img src="images-removebg-preview.png" alt="" class="w-[30px] h-[40px]">
+                <span id="detspan" class="text-orange-500 relative -top-2">Luke Belmar</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="thumbnail flex flex-col bg-transparent w-full aspect-video">
+          <a href="../Games /Call Of Duty/index.html" class="block">
+            <img class="img w-full object-cover rounded-lg" src="thumbnails/frank-woods-call-of-5120x2880-19693.jpg" alt="">
+            <div class="dets flex flex-col gap-1 w-[70%] relative left-2 mt-2">
+              <h3 class="font-bold text-lg">The Motivation You Need!</h3>
+              <span class="text-sm">1M Views</span>
+              <div class="flex items-center gap-2 mt-1">
+                <img src="images-removebg-preview.png" alt="" class="w-[30px] h-[40px]">
+                <span id="detspan" class="text-orange-500 relative -top-2">Luke Belmar</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        <!-- Copy above .thumbnail for each video, changing image and details as needed -->
+      </div>
+    </section>
+  </main>
+  <script>
+    function greet() {
+      document.querySelector('.main-nav ul').classList.toggle('show');
+    }
+    function ray() {
+      document.querySelector('.search').classList.toggle('flex');
+      document.querySelector('.search').classList.toggle('hidden');
+    }
+    let trigger = document.querySelector(".login-trigger");
+    let dropdown = document.getElementById("loginDropdown");
+    trigger.addEventListener("click", () => {
+      dropdown.classList.toggle("hidden");
+      dropdown.classList.toggle("flex");
+      dropdown.classList.toggle("flex-col");
+    });
+  </script>
+</body>
+</html>
+

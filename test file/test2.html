@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Techaverse — Home</title>
+  <meta name="description" content="Techaverse — modern tech & news magazine UI (Tailwind + Vanilla JS)">
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind custom config
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#12305a',
+            accent: '#2b9eb3',
+            card: '#f7fafc'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* small flourishes */
+    .hero-drop { box-shadow: 0 10px 30px rgba(16,24,40,0.06); }
+    .glass { background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.55)); backdrop-filter: blur(4px); }
+  </style>
+</head>
+<body class="antialiased bg-white text-slate-800">
+  <!-- Header -->
+  <header class="bg-primary text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-4">
+          <a href="#" class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-white/10 rounded-md flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12l6-9 6 9 6-9v18H3V12z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="font-semibold text-lg tracking-tight">Techaverse</span>
+          </a>
+          <nav class="hidden md:flex gap-6 ml-4 text-sm font-medium">
+            <a href="#" class="hover:underline">Home</a>
+            <a href="#" class="hover:underline">Reviews</a>
+            <a href="#" class="hover:underline">How To</a>
+            <a href="#" class="hover:underline">Deals</a>
+            <a href="#" class="hover:underline">News</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <button id="searchBtn" class="hidden md:inline-flex items-center gap-2 bg-white/10 px-3 py-1 rounded-md text-sm">🔍 Search</button>
+          <button id="menuBtn" class="md:hidden p-2 bg-white/8 rounded-md">☰</button>
+        </div>
+      </div>
+    </div>
+    <!-- mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden px-4 pb-4">
+      <nav class="flex flex-col gap-2 text-white/90">
+        <a href="#">Home</a>
+        <a href="#">Reviews</a>
+        <a href="#">How To</a>
+        <a href="#">Deals</a>
+        <a href="#">News</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Large hero/article -->
+      <section class="lg:col-span-2">
+        <article class="hero-drop bg-white rounded-xl p-6 md:p-10 border border-slate-100">
+          <div class="flex flex-col md:flex-row gap-6">
+            <div class="md:w-1/2">
+              <p class="text-xs uppercase text-accent font-semibold">Artificial Intelligence</p>
+              <h1 class="mt-2 text-3xl md:text-4xl font-extrabold tracking-tight">The Rise of AI in Content Creation: Opportunities &amp; Challenges</h1>
+              <p class="mt-4 text-slate-600">Exploring how AI tools are transforming content production, the ethics behind generated material, and tips for creators to stay ahead.</p>
+              <div class="mt-6 flex items-center gap-4 text-sm text-slate-500">
+                <time datetime="2024-04-25">April 25, 2024</time>
+                <span>•</span>
+                <span>By <strong>R. Ahmed</strong></span>
+              </div>
+              <div class="mt-6 flex gap-3">
+                <a href="#" class="inline-flex items-center px-4 py-2 rounded-md bg-primary text-white font-medium">Read Article</a>
+                <a href="#" class="inline-flex items-center px-4 py-2 rounded-md border border-slate-200">Save</a>
+              </div>
+            </div>
+
+            <div class="md:w-1/2 flex items-center justify-center">
+              <div class="w-full rounded-lg overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1581092795368-8b1b5a8e8d7a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="AI illustration" class="w-full h-64 md:h-72 object-cover">
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Latest news heading -->
+        <div class="mt-10">
+          <h2 class="text-2xl font-bold tracking-tight">Latest News</h2>
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- card 1 -->
+            <article class="bg-white rounded-lg border p-5">
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="cybersecurity" class="w-full h-40 object-cover rounded">
+              <p class="mt-4 text-xs text-accent uppercase font-semibold">Security</p>
+              <h3 class="mt-1 font-semibold text-lg">Cybersecurity Tips for Protecting Your Data</h3>
+              <p class="mt-2 text-sm text-slate-600">Simple practices every user should follow to reduce risk and secure accounts.</p>
+            </article>
+
+            <!-- card 2 -->
+            <article class="bg-white rounded-lg border p-5">
+              <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="5g" class="w-full h-40 object-cover rounded">
+              <p class="mt-4 text-xs text-accent uppercase font-semibold">Technology</p>
+              <h3 class="mt-1 font-semibold text-lg">5G Technology: What You Need to Know</h3>
+              <p class="mt-2 text-sm text-slate-600">A look at the advancements and applications of 5G networks.</p>
+            </article>
+
+            <!-- card 3 -->
+            <article class="bg-white rounded-lg border p-5">
+              <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="gadgets" class="w-full h-40 object-cover rounded">
+              <p class="mt-4 text-xs text-accent uppercase font-semibold">Reviews</p>
+              <h3 class="mt-1 font-semibold text-lg">Top Gadgets of 2024 — Buyer's Guide</h3>
+              <p class="mt-2 text-sm text-slate-600">Our picks for best value and performance across categories.</p>
+            </article>
+
+            <!-- card 4 -->
+            <article class="bg-white rounded-lg border p-5">
+              <img src="https://images.unsplash.com/photo-1526378723781-94c0f3c9b8a3?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="cloud" class="w-full h-40 object-cover rounded">
+              <p class="mt-4 text-xs text-accent uppercase font-semibold">Cloud</p>
+              <h3 class="mt-1 font-semibold text-lg">Cloud Cost Optimization Strategies</h3>
+              <p class="mt-2 text-sm text-slate-600">How to control cloud spend without affecting performance.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right column: sidebar -->
+      <aside class="space-y-6">
+        <div class="bg-card rounded-lg p-4 border">
+          <h4 class="text-sm font-semibold text-slate-700 uppercase">Trending</h4>
+          <ol class="mt-3 space-y-3 text-sm text-slate-600">
+            <li><a href="#" class="block hover:underline">Why AI is reshaping online content</a></li>
+            <li><a href="#" class="block hover:underline">How to spot deepfakes</a></li>
+            <li><a href="#" class="block hover:underline">Best VPNs in 2024</a></li>
+          </ol>
+        </div>
+
+        <div class="bg-white rounded-lg border p-4">
+          <img src="https://images.unsplash.com/photo-1555529669-10a0b1c4d5e3?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="newsletter" class="w-full h-36 object-cover rounded">
+          <div class="mt-4">
+            <h5 class="font-semibold">Subscribe to our newsletter</h5>
+            <p class="text-sm text-slate-600">Weekly highlights, deals, and long reads.</p>
+            <form class="mt-3 flex gap-2">
+              <input type="email" placeholder="Your email" class="flex-1 px-3 py-2 border rounded-md text-sm">
+              <button class="px-3 py-2 bg-accent text-white rounded-md text-sm">Subscribe</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg border p-4">
+          <h4 class="text-sm font-semibold text-slate-700 uppercase">From our partners</h4>
+          <div class="mt-3 space-y-3 text-sm">
+            <a href="#" class="block p-3 bg-slate-50 rounded">Sponsored: Secure your business</a>
+            <a href="#" class="block p-3 bg-slate-50 rounded">Sponsored: Cloud credits</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Section: Featured categories -->
+    <section class="mt-12">
+      <h2 class="text-2xl font-bold">Featured</h2>
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="bg-white rounded-lg border p-5 flex gap-4 items-start">
+          <div class="w-16 h-16 rounded overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="feature1" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <p class="text-xs text-accent uppercase">Guides</p>
+            <h3 class="font-semibold">A practical guide to home lab setups</h3>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg border p-5 flex gap-4 items-start">
+          <div class="w-16 h-16 rounded overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="feature2" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <p class="text-xs text-accent uppercase">Explainers</p>
+            <h3 class="font-semibold">Understanding modern chip design</h3>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg border p-5 flex gap-4 items-start">
+          <div class="w-16 h-16 rounded overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="feature3" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <p class="text-xs text-accent uppercase">Reviews</p>
+            <h3 class="font-semibold">Best monitors for creative pros</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-16 bg-slate-50 border-t">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row justify-between items-start gap-6">
+      <div>
+        <h4 class="font-semibold">Techaverse</h4>
+        <p class="text-sm text-slate-600 mt-2">Fresh tech news, long reads, and reviews.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-6 w-full md:w-auto">
+        <div>
+          <h5 class="font-semibold text-sm">Sections</h5>
+          <ul class="mt-3 text-sm text-slate-600 space-y-2">
+            <li>Home</li>
+            <li>Reviews</li>
+            <li>Guides</li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-semibold text-sm">Legal</h5>
+          <ul class="mt-3 text-sm text-slate-600 space-y-2">
+            <li>Privacy</li>
+            <li>Terms</li>
+            <li>Contact</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Simple search toggle (demo)
+    const searchBtn = document.getElementById('searchBtn');
+    searchBtn?.addEventListener('click', () => {
+      const q = prompt('Search (demo): type a keyword');
+      if (q) alert('Searching for: ' + q + '\n(This is a demo. Connect a search API later.)');
+    });
+  </script>
+</body>
+</html>

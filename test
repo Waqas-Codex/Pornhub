@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MotivHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #111;
+      color: white;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 40px;
+      background: #000;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: orange;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: orange;
+    }
+    .container {
+      padding: 30px 40px;
+    }
+    .category {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    .category button {
+      background: none;
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .category button.active,
+    .category button:hover {
+      background: orange;
+      color: black;
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .video-card {
+      background: #1a1a1a;
+      border-radius: 10px;
+      overflow: hidden;
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    .video-card img {
+      width: 100%;
+      display: block;
+    }
+    .video-info {
+      padding: 10px;
+    }
+    .video-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .video-views {
+      font-size: 0.85rem;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Motiv<span style="color:#fff;">Hub</span></div>
+    <nav>
+      <a href="#">Motivation</a>
+      <a href="#">Study Tips</a>
+      <a href="#">Coding</a>
+      <a href="#">Fitness</a>
+      <a href="#">Success</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Motivational Videos</h2>
+    <div class="category">
+      <button class="active">All</button>
+      <button>Motivation</button>
+      <button>Study Tips</button>
+      <button>Coding</button>
+      <button>Fitness</button>
+      <button>Success</button>
+    </div>
+    <div class="video-grid">
+      <div class="video-card">
+        <img src="https://via.placeholder.com/300x180" alt="">
+        <div class="video-info">
+          <div class="video-title">The Motivation You Need!</div>
+          <div class="video-views">1M views</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <img src="https://via.placeholder.com/300x180" alt="">
+        <div class="video-info">
+          <div class="video-title">Study Tips for Better Focus</div>
+          <div class="video-views">742K views</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <img src="https://via.placeholder.com/300x180" alt="">
+        <div class="video-info">
+          <div class="video-title">Keep Coding Motivation</div>
+          <div class="video-views">655K views</div>
+        </div>
+      </div>
+      <!-- Add more video cards -->
+    </div>
+  </div>
+
+  <script>
+    // Animate cards on page load
+    anime({
+      targets: '.video-card',
+      scale: [0.8, 1],
+      opacity: [0, 1],
+      delay: anime.stagger(150, { grid: [3, 4], from: 'center' }),
+      easing: 'easeOutElastic(1, .6)'
+    });
+  </script>
+
+</body>
+</html>

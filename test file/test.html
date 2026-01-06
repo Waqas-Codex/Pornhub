@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popup Search Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* Search Icon */
+    .search-div {
+      text-align: right;
+      padding: 10px;
+    }
+
+    .search-img {
+      cursor: pointer;
+    }
+
+    /* Popup Background */
+    .popup {
+      display: none; /* hidden by default */
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Popup Content */
+    .popup-content {
+      position: relative;
+      background: #fff;
+      top: -40%;
+      padding: 20px;
+      border-radius: 8px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .popup-input {
+      width: 90%;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Search Icon -->
+  <div class="search-div">
+    <img onclick="openSearch()" class="search-img" src="https://cdn-icons-png.flaticon.com/512/54/54481.png" alt="Search" height="30">
+  </div>
+
+  <!-- Popup / Modal -->
+  <div id="searchPopup" class="popup">
+    <div class="popup-content">
+      <span class="close" onclick="closeSearch()">&times;</span>
+      <h2>Search</h2>
+      <input type="text" placeholder="Type to search..." class="popup-input">
+    </div>
+  </div>
+
+  <script>
+    function openSearch() {
+      document.getElementById("searchPopup").style.display = "flex";
+    }
+    function closeSearch() {
+      document.getElementById("searchPopup").style.display = "none";
+    }
+  </script>
+</body>
+</html>
